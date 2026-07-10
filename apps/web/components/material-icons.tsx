@@ -73,6 +73,10 @@ export function PlayIcon(props: IconProps) {
   );
 }
 
+export function PauseIcon(props: IconProps) {
+  return <Icon {...props} path="M320-200v-560h120v560H320Zm200 0v-560h120v560H520Z" />;
+}
+
 export function JoinIcon(props: IconProps) {
   return (
     <Icon

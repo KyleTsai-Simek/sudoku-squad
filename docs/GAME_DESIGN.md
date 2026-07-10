@@ -12,7 +12,7 @@ Everything UX-facing: modes, settings, what shows up on the board, what shouldn'
 - One player, one puzzle.
 - All settings (notes, reveal, hints) available.
 - Local state only — does not require a Supabase room. One in-progress puzzle snapshot is saved locally so a reload or browser crash can resume the current puzzle without server-side single-player state.
-- Returning after the page has been hidden for at least 5 seconds shows a paused screen. The timer freezes from the moment the page was hidden, input is blocked, and the player taps Resume to continue.
+- The solo header has a Pause button immediately before keyboard help. Pausing covers the board, freezes elapsed time, blocks input, and requires Resume. Returning after the page has been hidden for at least 5 seconds opens the same paused screen and freezes time from the moment the page was hidden.
 - Purpose: most casual entry point, also our testbed for the core engine.
 
 ### Daily puzzles 🔄 implemented in branch
@@ -80,7 +80,7 @@ Everything UX-facing: modes, settings, what shows up on the board, what shouldn'
 ## Input methods
 
 - **On-screen number pad** (1–9 + clear + notes toggle + undo/redo) — primary input on mobile/web. The Notes button is a real toggle: outlined pencil + neutral fill when off, filled pencil + amber-500 fill when on, glanceable mid-puzzle.
-- **Physical keyboard** — desktop. The header has a `?` button that opens a shortcut cheatsheet; the same overlay is bound to `?` as a hotkey. Bindings:
+- **Physical keyboard** — desktop. The solo header places Pause immediately before the `?` button that opens a shortcut cheatsheet; the same help overlay is bound to `?` as a hotkey. Bindings:
   - `1`–`9` enter a value (or toggle a pencil-mark in notes mode).
   - `Shift`+`1`–`9` toggles a pencil-mark *regardless* of current mode — one-shot, doesn't flip the mode. Useful when you're mostly placing values but want to drop a single note without round-tripping through `Space`.
   - `0` / `Backspace` / `Delete` clear the cell.

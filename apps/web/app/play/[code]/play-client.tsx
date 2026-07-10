@@ -12,7 +12,10 @@ import { AppHeader } from '@/components/app-header';
 import { Timer } from '@/components/timer';
 import { SettingsSheet } from '@/components/settings-sheet';
 import { CompletionOverlay } from '@/components/completion-overlay';
-import { SinglePlayerPauseOverlay } from '@/components/single-player-pause-overlay';
+import {
+  SinglePlayerPauseButton,
+  SinglePlayerPauseOverlay,
+} from '@/components/single-player-pause-overlay';
 import {
   KeyboardShortcutsButton,
   KeyboardShortcutsOverlay,
@@ -113,6 +116,7 @@ export function PlayClient({
         }
         actions={
           <>
+            <SinglePlayerPauseButton />
             <KeyboardShortcutsButton />
             <SettingsSheet />
           </>
